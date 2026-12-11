@@ -1,0 +1,22 @@
+# Déploiement Render — MÉLAMINE & MÉTALLIQUE by Lemur Tsena
+# Placer ce fichier à la racine du dépôt, ou utiliser l'interface Render.
+services:
+  - type: web
+    name: lemur-tsena-sync
+    runtime: node
+    plan: starter
+    rootDir: sync-server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true          # Render génère un secret robuste
+      - key: DATA_DIR
+        value: /var/data
+      - key: NODE_VERSION
+        value: 20
+    disk:
+      name: lemur-data
+      mountPath: /var/data
+      sizeGB: 1

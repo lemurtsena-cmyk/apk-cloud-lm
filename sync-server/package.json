@@ -1,0 +1,20 @@
+{
+  "name": "lemur-tsena-sync-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Serveur de synchronisation pour MÉLAMINE & MÉTALLIQUE by Lemur Tsena",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-sync.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
